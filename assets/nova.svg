@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 384" fill="none">
+  <defs>
+    <radialGradient id="sky" cx=".56" cy=".45" r=".73">
+      <stop stop-color="#fdac5b"/><stop offset=".6" stop-color="#b6552c"/><stop offset="1" stop-color="#652a1c"/>
+    </radialGradient>
+    <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fffbee"/><stop offset="1" stop-color="#ffdfac"/></linearGradient>
+    <linearGradient id="response" x2=".6" y2="1"><stop stop-color="#542b23"/><stop offset="1" stop-color="#371b1b"/></linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#ffe6b8" opacity=".52"/></pattern>
+    <filter id="shadow" x="-.5" y="-.5" width="2" height="2"><feDropShadow dy="14" stdDeviation="11" flood-color="#441c10" flood-opacity=".4"/></filter>
+    <path id="star" d="M0-32C3-10 9-5 28 0 9 5 3 10 0 32-3 10-9 5-28 0-9-5-3-10 0-32Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h440v384H0z"/>
+  <path fill="url(#dots)" d="M0 0h440v384H0z"/>
+  <g stroke="#ffdc9a" opacity=".48" transform="rotate(-18 220 192)">
+    <ellipse cx="220" cy="192" rx="268" ry="85"/>
+    <ellipse cx="220" cy="192" rx="258" ry="100"/>
+    <ellipse cx="220" cy="192" rx="248" ry="115"/>
+    <ellipse cx="220" cy="192" rx="238" ry="130"/>
+    <ellipse cx="220" cy="192" rx="228" ry="145"/>
+    <ellipse cx="220" cy="192" rx="218" ry="160"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(-10 170 146)">
+    <path d="M95 77h152q21 0 21 21v84q0 21-21 21h-95l-43 29v-29H95q-21 0-21-21V98q0-21 21-21Z" fill="url(#paper)" stroke="#fff5d5" stroke-width="2"/>
+    <circle cx="114" cy="114" r="15" fill="#fd9963"/>
+    <path d="M109 111a5 5 0 1 1 7 4q-2 1-2 4m0 4h.1" stroke="#52251b" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M140 114h69" stroke="#643023" stroke-width="7"/>
+    <path d="M101 147h132m-132 14h100m-100 13h67" stroke="#c68155" stroke-width="4"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(9 267 224)">
+    <path d="M195 166h138q20 0 20 20v76q0 21-20 21h-9v27l-39-27h-90q-20 0-20-21v-76q0-20 20-20Z" fill="url(#response)" stroke="#ffbe74" stroke-width="1.5"/>
+    <use href="#star" fill="#ffce73" transform="translate(211 202) scale(.48)"/>
+    <path d="M235 202h53M201 231h125m-125 13h89" stroke="#ffe3ae" stroke-width="5"/>
+  </g>
+  <g fill="#ffe090"><use href="#star" transform="translate(330 95) scale(.89)"/><use href="#star" transform="translate(361 117) scale(.33)"/><use href="#star" transform="translate(99 285) scale(.54)"/></g>
+</svg>

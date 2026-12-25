@@ -1,117 +1,64 @@
-# 🌟 Himanshu Sharma - Premium Interactive Portfolio
+# Himanshu Sharma · AI and software engineering
 
-A modern, highly polished, and responsive personal portfolio website showcasing my skills, experience, education, certifications, and projects in AI/ML and Software Engineering. Built with a premium glassmorphic visual aesthetic, interactive particles, custom micro-animations, and full mobile optimization.
+[Portfolio on GitHub Pages](https://himanshush31.github.io/My_Portfolio/)
 
-![Portfolio Live](https://img.shields.io/badge/Portfolio-Live-success?style=for-the-badge&logo=google-chrome&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.0.0-blue?style=for-the-badge)
+A static portfolio with three case studies, eight additional projects and a contact form. The generated HTML includes all primary content. The site uses local CSS, SVG illustrations and responsive portraits. No third-party script is needed to read it.
 
-## 🚀 Live Demo
+## Selected work
 
-Explore the live portfolio: [himanshush31.github.io/My_Portfolio](https://himanshush31.github.io/My_Portfolio/)
+| Case study | Engineering focus |
+| --- | --- |
+| [AegisPact.AI](projects/aegis.html) | Contract parsing, keyword and vector retrieval, citations and evaluation |
+| [OnBoard NOVA](projects/nova.html) | Employee onboarding, document selection and a Streamlit chat interface |
+| [Movie Recommendation](projects/movie.html) | Content-based recommendations with TF-IDF and cosine similarity |
 
----
+The project archive covers Clinipharm IQ, Customer is King, Personal Wealth Manager, Bike Showroom Management (Visual Basic .NET and Microsoft Access), Face Detection, Music Recommendation, Tic-Tac-Toe and Stone Paper Scissors. Entries without a public repository still include a summary. The game links go to their source code.
 
-## 🎨 Advanced Visuals & Interactive Features
+The experience section covers Risedge Academy, Outlier and Soul AI. Education, conference work, skills, five certificates and three digital badges follow.
 
-- **Interactive Particle Background:** Canvas-based interactive particle network in the hero section that shifts dynamically and responds to desktop mouse movement (magnetic attraction).
-- **Sleek Dark Mode Switcher:** A custom-engineered sliding pill toggle with spinning sun/moon icons and `localStorage` caching to remember visitor preferences.
-- **Mouse Spotlight Glow:** A custom JavaScript-powered spotlight glow effect (`.glow-card`) that follows the mouse cursor on cards and buttons.
-- **Animated Stats Counter:** Eased count-up counter (from 0 to target) triggered automatically as the user scrolls the stats strip into view.
-- **Scroll Progress & Sticky Navbar:** A top-screen gradient progress bar indicating read progress, coupled with a sticky glassmorphic navbar.
-- **Active Section Highlighting:** Intersection Observer monitoring the viewport to highlight navigation links dynamically as you scroll.
-- **Categorized Certification Filter:** Smooth filtering animations letting recruiters group certifications by *Data Analytics*, *Cloud & AI*, or *IoT & Hardware*.
-- **Contact Form Validation & Toasts:** Fully validated contact form integrated with Formspree, featuring custom slide-up toast notification alerts.
+## Preview
 
----
+Open [index.html](index.html) directly or serve the repository with a local server.
 
-## 🛠️ Tech Stack
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-- **HTML5:** Semantic architecture for structured document indexing and optimal SEO.
-- **CSS3 / Vanilla CSS:** Custom scrollbar stylings, mouse-glow gradients, hamburger-to-X transitions, staggered entry delays, and dark mode overrides.
-- **JavaScript (ES6+):** Scroll animations, Intersection Observers, stats counting logic, typing headlines, canvas particles, and contact submissions.
-- **Tailwind CSS:** Utility-first layout styles via CDN (fully optimized standard classes).
-- **Fonts & Icons:** Google Fonts (*Outfit* & *Inter*) and Font Awesome 6.5.
+Visit [localhost](http://127.0.0.1:8000/). The form uses a real Formspree endpoint. Use the offline tests below for submission checks.
 
----
+## Edit the portfolio
 
-## 📑 Portfolio Structure & Sections
+- Edit project details, professional history, credentials, account links and the form destination in [the content module](_build/content.mjs).
+- Edit the [homepage](_build/home.mjs), [shared layout](_build/layout.mjs) and [project template](_build/build.mjs) for markup changes.
+- Edit [style.css](style.css) and [script.js](script.js) directly for styling and interactions. The menu, archive, theme switch, email copy button and form feedback are progressive enhancements. With scripts disabled, navigation and all projects are expanded and the form submits via POST.
+- Keep the original portrait in `profile.jpg`. Browser-sized copies, illustrations, social previews and project captures live in `assets/`. The AegisPact form uses sample data, the NOVA image shows a selection of its public document card styles, and the movie output comes from the exported notebook.
 
-### 🏠 1. Hero Header
-- Interactive particle field background.
-- Dynamic typing sub-headline carousel cycling through fields of expertise.
-- Call-To-Action (CTA) buttons: direct resume download and scroll-to-contact.
-- Floating profile image with hover animations.
+Rebuild from the repository root with Node.js 20 or newer. The build uses only Node's standard library.
 
-### 📊 2. Stats Strip
-- **8+** Projects Built
-- **5** Certifications Earned
-- **9.17** Diploma CGPA
-- **2** Conference Papers Presented
+```sh
+node _build/build.mjs
+node _build/build.mjs --check
+```
 
-### 📝 3. About Me
-- Quick facts grid (Degree, Location, Languages, CGPA, and Full-time status).
-- Personalized bio summarizing leadership, research, and technical interests.
-- Custom CTA Banner highlighting availability for full-time roles.
+Include the resulting `index.html`, `projects/*.html` and any changed assets when publishing. GitHub Pages serves the files directly. If the site moves, update `profile.base` for canonical and social URLs. Keep the existing section IDs so inbound links remain useful.
 
-### 💻 4. Toolkit & Skills
-- Grid showing key proficiencies with icon displays: Python, Machine Learning, Deep Learning, SQL, HTML, .NET, Jupyter, and Firebase.
+## Browser checks
 
-### 💼 5. Work Experience
-- Timeline detail for my **Artificial Intelligence & Automation Internship** at Risedge Academy (March 2026 - April 2026).
+The development tools are isolated in `_tests/`. The suite serves files from the checkout through Playwright interception, with simulated contact responses and no external submissions. Run from the repository root with Chrome installed.
 
-### 🎓 6. Education
-- Timeline details for **BTech in CS (AI & ML)** and **Diploma in CS** showing leadership (CS Club Vice President), academic projects, and conference presentations.
+```sh
+npm ci --prefix _tests --ignore-scripts
+node _tests/browser.mjs chrome
+```
 
-### 📜 7. Certifications
-- Interactive categorized portfolio filter displaying certifications from Deloitte, IIT Bombay, Google Cloud, and TDRA.
+For Edge use `node _tests/browser.mjs msedge`. For the other engines, install their Playwright builds first.
 
-### 🚀 8. Projects Showcase
-8 project cards, each styled with technical tags, summaries, and GitHub repository links:
-1. **Pharmacy Management System** (Python, SQL)
-2. **Movie Recommendation System** (Python, Jupyter)
-3. **Customer is King Game** (Unity, Firebase)
-4. **Personal Wealth Manager** (Python, PyQt6, SQLite)
-5. **Bike Showroom Management** (C#, .NET, SQL Server)
-6. **Computer Vision Face Detector** (Python, OpenCV, Dlib)
-7. **Music Recommendation System** (Python, Pandas, NumPy)
-8. **Classic Web Games** (HTML, CSS, JavaScript)
+```sh
+node _tests/node_modules/playwright-core/cli.js install firefox webkit
+node _tests/browser.mjs firefox
+node _tests/browser.mjs webkit
+```
 
-### 📬 9. Contact Section & Social Dock
-- Interactive inputs with personalized placeholders.
-- Formspree submission endpoint with network error fallback toasts.
-- Sticky floating glass social dock for LinkedIn, GitHub, and Email access.
+Each run covers eight viewports from 320 to 1920 pixels, section links, the menu, archive, theme, project pages, blocked storage, script-free use, form failures and duplicate submissions. Chrome also runs axe-core on all four pages at two widths in both color schemes.
 
----
-
-## 🏁 Getting Started
-
-### Prerequisites
-- Any modern web browser (Chrome, Safari, Edge, Firefox).
-
-### Run Locally
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/HimanshuSh31/My_Portfolio.git
-   ```
-2. **Navigate into the directory:**
-   ```bash
-   cd My_Portfolio
-   ```
-3. **Open the site:**
-   - Double-click `index.html` to open it in your browser.
-   - Or serve it locally using Python:
-     ```bash
-     python -m http.server 8000
-     ```
-     Then navigate to `http://localhost:8000`.
-
----
-
-## 📬 Contact Details
-
-- **Email:** [himanshu.sharma3100@gmail.com](mailto:himanshu.sharma3100@gmail.com)
-- **LinkedIn:** [himanshu-sharma31](https://www.linkedin.com/in/himanshu-sharma31/)
-- **GitHub:** [HimanshuSh31](https://github.com/HimanshuSh31)
-
----
-*Made with ❤️ by Himanshu Sharma. Show your support by giving a ⭐️ if you like this project!*
+Run `node _tests/shares.mjs` after changing cover artwork or project titles to recreate the 1200 × 630 social cards. Inspect the previews, check external links signed out and confirm that availability and the résumé are current before publishing.
