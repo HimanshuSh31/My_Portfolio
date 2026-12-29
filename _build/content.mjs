@@ -2,7 +2,7 @@ export const profile = {
   name: 'Himanshu Sharma',
   email: 'himanshu.sharma3100@gmail.com',
   github: 'https://github.com/HimanshuSh31',
-  linkedin: 'https://www.linkedin.com/in/himanshu-sharma31/',
+  linkedin: 'https://www.linkedin.com/in/himanshush31/',
   resume: 'https://drive.google.com/file/d/1Xr_fhy5CY-QzUOT7k8hc5aU-5EvbJKll/view?usp=sharing',
   form: 'https://formspree.io/f/xjkowqyp',
   base: 'https://himanshush31.github.io/My_Portfolio/',
@@ -118,9 +118,9 @@ export const archive = [
 ];
 
 export const roles = [
-  ['Mar – Apr 2026', 'Risedge Academy', 'AI & Automation Intern', 'I prototyped AI applications for industrial automation and documented the workflows for engineers. I also prepared training material for the teams adopting the tools.'],
-  ['May – Sep 2025', 'Outlier', 'Freelance Python Developer', 'I wrote Python scripts to automate repetitive processing tasks and integrated AI features into existing software workflows.'],
-  ['Feb – May 2025', 'Soul AI by Deccan AI', 'Freelance Prompt Engineer', 'I designed prompts, compared model responses for consistency and worked with the research team on ways to improve the results.']
+  ['Mar – Apr 2026', 'IPCS Global', 'AI & Automation Intern', 'I created 120+ audio and video lessons on technical topics. I also used generative AI tools for educational projects and wrote technical reports on AI and industrial automation.'],
+  ['Jan – Jun 2024', 'Soul AI', 'Freelance Prompt Engineer', 'I reviewed 60+ prompts and model responses for coding and analytical tasks. I flagged gaps in the reasoning, refined prompts and wrote reference answers.'],
+  ['Jul – Dec 2023', 'Outlier', 'Freelance Python Developer', 'I reviewed 45+ Python tasks for correctness, efficiency and edge cases. I wrote and debugged scripts and unit tests, then explained the trade-offs between execution time and memory use.']
 ];
 
 export const certificates = [

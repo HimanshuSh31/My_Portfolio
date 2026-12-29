@@ -56,8 +56,8 @@ ${roles.map(([when, who, role, text]) => `        <li>
         <p class="lead">I’m Himanshu, a software developer in Raipur, India. I’m studying computer science at Kalinga University, with a focus on AI and machine learning.</p>
         <p>How did a search tool arrive at a particular answer? That question connects my work on comparing movie descriptions with my work on tracing a contract finding back to a single sentence.</p>
         <h3 id="education">Education</h3>
-        <p><strong>BTech in Computer Science, AI &amp; ML</strong><br>Kalinga University · July 2024 – June 2027 (expected)</p>
-        <p><strong>Diploma in Computer Science and Engineering</strong><br>Kalinga University · July 2020 – June 2023 · 9.17 CGPA</p>
+        <p><strong>BTech in Computer Science, AI &amp; ML</strong><br>Kalinga University · August 2024 – May 2027 (expected)</p>
+        <p><strong>Diploma in Computer Science and Engineering</strong><br>Kalinga University · August 2020 – May 2023 · 9.21 CGPA</p>
         <p>I presented two conference papers on medical AI and sentiment analysis and served as vice president of the university’s Infinity Club.</p>
         <h3 id="skills">Tools I use</h3>
         <p>I work with Python, Pandas and scikit-learn for <a href="projects/movie.html">recommendations</a>, OpenCV for <a href="${me.github}/Face-Detection">face detection</a> and FastAPI for <a href="projects/aegis.html">document search</a>. I’ve also built desktop tools with SQL and PyQt6, and browser games with JavaScript.</p>
@@ -83,7 +83,7 @@ function contact() {
   return `    <section class="block contact" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">Get in touch</h2>
-        <p>Have a role in mind or a question about my work? I’d love to hear from you.</p>
+        <p>I’m looking for a full-time Python backend or software engineering role in India or the UAE. I can work remotely from India now and am open to relocating to the UAE after graduation in 2027.</p>
         <div class="email">
           <a href="mailto:${me.email}">${me.email}</a>
           <button type="button" id="copy-email" aria-label="Copy email address" hidden>${icon('copy')}</button>
@@ -112,7 +112,7 @@ export function homepage() {
   const flagship = studies[0];
   return `    <div class="hero">
       <div class="intro">
-        <p class="availability">Open to full-time roles <span>·</span> Raipur, India</p>
+        <p class="availability">Available remotely now <span>·</span> India and the UAE</p>
         <h1>AI &amp; software<br><em>engineer.</em></h1>
         <p class="intro-copy">${me.intro}</p>
         <div class="actions">

@@ -1,64 +1,137 @@
-# Himanshu Sharma · AI and software engineering
+<div align="center">
 
-[Portfolio on GitHub Pages](https://himanshush31.github.io/My_Portfolio/)
+# 🌐 Himanshu Sharma — Portfolio Website
 
-A static portfolio with three case studies, eight additional projects and a contact form. The generated HTML includes all primary content. The site uses local CSS, SVG illustrations and responsive portraits. No third-party script is needed to read it.
+**A fast, accessible static engineering portfolio featuring deep-dive technical case studies, an 8-project archive, dark/light themes, and automated Playwright + axe-core verification.**
 
-## Selected work
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Live Site](https://img.shields.io/badge/Live_Site-GitHub_Pages-8B5CF6?style=for-the-badge&logo=githubpages&logoColor=white)](https://himanshush31.github.io/My_Portfolio/)
 
-| Case study | Engineering focus |
-| --- | --- |
-| [AegisPact.AI](projects/aegis.html) | Contract parsing, keyword and vector retrieval, citations and evaluation |
-| [OnBoard NOVA](projects/nova.html) | Employee onboarding, document selection and a Streamlit chat interface |
-| [Movie Recommendation](projects/movie.html) | Content-based recommendations with TF-IDF and cosine similarity |
+[Visit Live Portfolio](https://himanshush31.github.io/My_Portfolio/) · [Report Bug](https://github.com/HimanshuSh31/My_Portfolio/issues)
 
-The project archive covers Clinipharm IQ, Customer is King, Personal Wealth Manager, Bike Showroom Management (Visual Basic .NET and Microsoft Access), Face Detection, Music Recommendation, Tic-Tac-Toe and Stone Paper Scissors. Entries without a public repository still include a summary. The game links go to their source code.
+</div>
 
-The experience section covers Risedge Academy, Outlier and Soul AI. Education, conference work, skills, five certificates and three digital badges follow.
+---
 
-## Preview
+## Overview
 
-Open [index.html](index.html) directly or serve the repository with a local server.
+A static personal engineering portfolio designed for zero-runtime-bloat performance, progressive enhancement, and clean typography. Every page ships complete pre-rendered HTML, local CSS, vector diagrams, and responsive portrait sizes—remaining completely readable even with JavaScript disabled, while layers like menu navigation, project archive expansion, theme switching, email copy, and Formspree submission feedback enhance the interactive experience.
 
-```sh
-python -m http.server 8000 --bind 127.0.0.1
-```
+---
 
-Visit [localhost](http://127.0.0.1:8000/). The form uses a real Formspree endpoint. Use the offline tests below for submission checks.
+## Featured Case Studies & Archive
 
-## Edit the portfolio
+### Technical Case Studies
 
-- Edit project details, professional history, credentials, account links and the form destination in [the content module](_build/content.mjs).
-- Edit the [homepage](_build/home.mjs), [shared layout](_build/layout.mjs) and [project template](_build/build.mjs) for markup changes.
-- Edit [style.css](style.css) and [script.js](script.js) directly for styling and interactions. The menu, archive, theme switch, email copy button and form feedback are progressive enhancements. With scripts disabled, navigation and all projects are expanded and the form submits via POST.
-- Keep the original portrait in `profile.jpg`. Browser-sized copies, illustrations, social previews and project captures live in `assets/`. The AegisPact form uses sample data, the NOVA image shows a selection of its public document card styles, and the movie output comes from the exported notebook.
+| Case Study | Engineering Focus | Page |
+| :--- | :--- | :--- |
+| **AegisPact.AI** | Contract parsing, hybrid keyword + vector retrieval, citations, and evaluation | [`projects/aegis.html`](projects/aegis.html) |
+| **OnBoard NOVA** | Employee onboarding workflows, document selection, and conversational assistant architecture | [`projects/nova.html`](projects/nova.html) |
+| **Movie Recommendation** | Content-based recommendation engine with TF-IDF vectorization and cosine similarity | [`projects/movie.html`](projects/movie.html) |
 
-Rebuild from the repository root with Node.js 20 or newer. The build uses only Node's standard library.
+### Additional Engineering Archive & Profile Sections
 
-```sh
-node _build/build.mjs
-node _build/build.mjs --check
-```
+- **8-Project Archive:** Covers *Clinipharm IQ*, *Customer is King*, *Personal Wealth Manager*, *Bike Showroom Management* (VB.NET & MS Access), *Face Detection*, *Music Recommendation*, *Tic-Tac-Toe*, and *Stone Paper Scissors*.
+- **Background & Credentials:** Experience across IPCS Global, Soul AI, and Outlier; education, conference presentations, technical toolkit, five certificates, and three Credly digital badges.
+- **Contact Form:** Integrated Formspree POST form with progressive client-side validation and clipboard email copy.
 
-Include the resulting `index.html`, `projects/*.html` and any changed assets when publishing. GitHub Pages serves the files directly. If the site moves, update `profile.base` for canonical and social URLs. Keep the existing section IDs so inbound links remain useful.
+---
 
-## Browser checks
+## Architecture & Content Pipeline
 
-The development tools are isolated in `_tests/`. The suite serves files from the checkout through Playwright interception, with simulated contact responses and no external submissions. Run from the repository root with Chrome installed.
+Pages are generated via a zero-dependency Node.js 20+ standard-library build pipeline:
+
+- `_build/content.mjs` — Structured portfolio data: case studies, archive items, work history, credentials, links, and form endpoint.
+- `_build/home.mjs`, `_build/layout.mjs`, `_build/build.mjs` — Semantic HTML templates and build verification (`--check`).
+- `style.css` & `script.js` — Responsive styles, light/dark themes, and progressive enhancements.
+- `assets/` — Responsive portraits (`portrait-80/160/400.jpg`), custom SVGs, project captures, and Open Graph `1200×630` social share cards (`share-*.jpg`).
+
+---
+
+## Local Preview & Rebuilding
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/HimanshuSh31/My_Portfolio.git
+   cd My_Portfolio
+   ```
+
+2. **Preview locally**
+   Open `index.html` directly or serve over HTTP:
+   ```sh
+   python -m http.server 8000 --bind 127.0.0.1
+   ```
+   Visit `http://127.0.0.1:8000/`.
+
+3. **Rebuild static pages after edits (Node.js 20+)**
+   ```sh
+   node _build/build.mjs
+   node _build/build.mjs --check
+   ```
+   Commit updated `index.html`, `projects/*.html`, and assets when publishing to GitHub Pages.
+
+---
+
+## Browser & Accessibility Testing (`_tests/`)
+
+Automated cross-browser and WCAG accessibility verification lives in `_tests/` using **Playwright** and **axe-core** with mocked form endpoints (no live Formspree submissions during test runs):
 
 ```sh
 npm ci --prefix _tests --ignore-scripts
 node _tests/browser.mjs chrome
 ```
 
-For Edge use `node _tests/browser.mjs msedge`. For the other engines, install their Playwright builds first.
+Other supported engines:
 
 ```sh
+node _tests/browser.mjs msedge
+
+# Or install Firefox / WebKit Playwright browsers:
 node _tests/node_modules/playwright-core/cli.js install firefox webkit
 node _tests/browser.mjs firefox
 node _tests/browser.mjs webkit
 ```
 
-Each run covers eight viewports from 320 to 1920 pixels, section links, the menu, archive, theme, project pages, blocked storage, script-free use, form failures and duplicate submissions. Chrome also runs axe-core on all four pages at two widths in both color schemes.
+- Tests verify **8 viewport widths (320px–1920px)**, section anchors, mobile menu, archive toggle, theme switching, project pages, blocked storage fallback, script-disabled behavior, form failure states, and duplicate-submit guards.
+- Chrome runs **axe-core** audits across all four pages at two widths in both light and dark modes.
+- Regenerate `1200×630` social share cards after updating titles or covers with:
+  ```sh
+  node _tests/shares.mjs
+  ```
 
-Run `node _tests/shares.mjs` after changing cover artwork or project titles to recreate the 1200 × 630 social cards. Inspect the previews, check external links signed out and confirm that availability and the résumé are current before publishing.
+---
+
+## Project Structure
+
+```text
+My_Portfolio/
+├── _build/
+│   ├── build.mjs       # Static site generator & --check validator
+│   ├── content.mjs     # Projects, bio, experience, links & form config
+│   ├── home.mjs        # Homepage template
+│   └── layout.mjs      # Shared HTML head, nav, footer & OG metadata
+├── _tests/
+│   ├── browser.mjs     # Multi-viewport Playwright + axe-core test suite
+│   ├── shares.mjs      # 1200×630 social card generator
+│   └── package.json    # Isolated test/dev dependencies
+├── assets/             # SVG marks, UI screenshots, portraits & share images
+├── projects/           # Generated case study pages (aegis.html, nova.html, movie.html)
+├── index.html          # Generated landing page
+├── profile.jpg         # Original source portrait
+├── script.js           # Progressive UI enhancements
+├── style.css           # Layout, responsive rules, light/dark themes
+└── README.md           # Project documentation
+```
+
+---
+
+## Author
+
+**Himanshu Sharma**
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-8B5CF6?style=for-the-badge&logo=google-chrome&logoColor=white)](https://himanshush31.github.io/My_Portfolio/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HimanshuSh31)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/himanshush31/)
