@@ -13,6 +13,7 @@ const paths = {
   sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
   star: 'M12 1v22M1 12h22M4 4l16 16M4 20 20 4',
   aegis: 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h4',
+  clinipharm: 'M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
   nova: 'M4 5h16v12h-9l-5 4v-4H4zM8 9h8m-8 4h5',
   movie: 'M3 4h18v16H3zM7 4v16M17 4v16M3 9h4m-4 6h4M17 9h4m-4 6h4',
   copy: 'M8 8h12v13H8zM4 16H3V3h12v1'
@@ -26,12 +27,36 @@ export function external(url, text, css = 'text-link') {
   return `<a class="${css}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ${icon('out')}</a>`;
 }
 
+export const pageUrl = study => me.base + (study ? `projects/${study.slug}.html` : '');
+
+function structuredData(study, url, title, description, image) {
+  const person = {
+    '@type': 'Person', '@id': me.base + '#person', name: me.name,
+    url: me.base, image: me.base + 'assets/portrait-400.jpg',
+    jobTitle: me.role, sameAs: [me.github, me.linkedin],
+    knowsAbout: ['Python', 'SQL', 'FastAPI', 'PostgreSQL', 'REST APIs']
+  };
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': study ? 'TechArticle' : 'ProfilePage',
+    url, name: title, description,
+    ...(study ? {
+      headline: study.title, author: person, image, mainEntityOfPage: url,
+      about: { '@type': 'SoftwareSourceCode', name: study.name,
+        codeRepository: me.github + '/' + study.repo, programmingLanguage: 'Python' }
+    } : { mainEntity: person, image: person.image })
+  };
+  return JSON.stringify(data).replaceAll('<', '\\u003c');
+}
+
 export function page(content, study) {
   const dir = study ? '../' : '';
   const home = study ? '../index.html' : '';
-  const title = esc(`${study?.name || 'AI & software engineer'} | ${me.name}`);
-  const description = esc(study?.problem || `${me.name}, AI and software engineer in Raipur, India. ${me.intro}`);
-  const canonical = me.base + (study ? `projects/${study.slug}.html` : '');
+  const rawTitle = study ? `${study.title} | ${me.name}` : `${me.name} | ${me.role} | FastAPI & PostgreSQL`;
+  const title = esc(rawTitle);
+  const summary = study?.description || me.description;
+  const description = esc(summary);
+  const canonical = pageUrl(study);
   const share = `${me.base}assets/share-${study?.slug || 'home'}.jpg`;
   const resume = external(me.resume, 'Résumé', 'resume');
   return `<!doctype html>
@@ -44,10 +69,13 @@ export function page(content, study) {
   <title>${title}</title>
   <meta name="description" content="${description}">
   <meta name="author" content="${me.name}">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${dir}assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="${study ? 'article' : 'website'}">
   <meta property="og:url" content="${canonical}">
+  <meta property="og:site_name" content="${me.name}">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="${share}">
@@ -58,6 +86,8 @@ export function page(content, study) {
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${share}">
+  <meta name="twitter:image:alt" content="${title}">
+  <script type="application/ld+json">${structuredData(study, canonical, rawTitle, summary, share)}</script>
   <script>
     try {
       const theme = localStorage.getItem('theme');

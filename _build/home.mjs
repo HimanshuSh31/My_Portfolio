@@ -50,11 +50,11 @@ ${roles.map(([when, who, role, text]) => `        <li>
     <section class="block split" id="about" aria-labelledby="about-title">
       <div class="bio">
         <h2 id="about-title">About me</h2>
-        <img src="assets/portrait-160.jpg" srcset="assets/portrait-400.jpg 2x" alt="Himanshu Sharma" width="160" height="180" loading="lazy">
+        <img src="assets/portrait-160.jpg" srcset="assets/portrait-400.jpg 2x" alt="Himanshu Sharma" width="160" height="160" loading="lazy">
       </div>
       <div class="background">
-        <p class="lead">I’m Himanshu, a software developer in Raipur, India. I’m studying computer science at Kalinga University, with a focus on AI and machine learning.</p>
-        <p>How did a search tool arrive at a particular answer? That question connects my work on comparing movie descriptions with my work on tracing a contract finding back to a single sentence.</p>
+        <p class="lead">I’m a Python backend developer based in Raipur, India. I study computer science at Kalinga University, with a focus on AI and machine learning.</p>
+        <p>In <a href="projects/clinipharm.html">Clinipharm IQ</a>, I used SQL transactions and pytest to check that a failed order leaves stock unchanged. In <a href="projects/aegis.html">AegisPact.AI</a>, I combined keyword and vector search so reviewers can trace a contract clause to its original page.</p>
         <h3 id="education">Education</h3>
         <p><strong>BTech in Computer Science, AI &amp; ML</strong><br>Kalinga University · August 2024 – May 2027 (expected)</p>
         <p><strong>Diploma in Computer Science and Engineering</strong><br>Kalinga University · August 2020 – May 2023 · 9.21 CGPA</p>
@@ -113,7 +113,7 @@ export function homepage() {
   return `    <div class="hero">
       <div class="intro">
         <p class="availability">Available remotely now <span>·</span> India and the UAE</p>
-        <h1>AI &amp; software<br><em>engineer.</em></h1>
+        <h1>Python backend <em>developer.</em></h1>
         <p class="intro-copy">${me.intro}</p>
         <div class="actions">
           <a class="primary" href="#projects">View work ${icon('arrow')}</a>

@@ -1,13 +1,14 @@
 // No runtime templating or third-party dependencies. Check in the generated HTML.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { profile, studies } from './content.mjs';
-import { icon, count, external, page, esc } from './layout.mjs';
+import { icon, count, external, page, pageUrl, esc } from './layout.mjs';
 import { homepage } from './home.mjs';
 
 function caseStudy(s, index) {
   const next = studies[(index + 1) % studies.length];
   const repo = profile.github + '/' + s.repo;
   const example = s.example;
+  const illustration = `../assets/${s.slug}-ui.${s.capture.extension || 'png'}`;
   return `    <article class="study ${s.slug}">
       <header class="case-hero">
         <div>
@@ -37,8 +38,8 @@ function caseStudy(s, index) {
         <p class="extract">${example.before}<mark>${example.highlight}</mark>${example.after}</p>
         <p>${example.note}</p>
         <figure>
-          <a href="../assets/${s.slug}-ui.png" target="_blank" rel="noopener">
-            <img src="../assets/${s.slug}-ui.png" width="1320" height="${s.capture.height}" loading="lazy" alt="${esc(s.capture.alt)}">
+          <a href="${illustration}" target="_blank" rel="noopener">
+            <img src="${illustration}" width="1320" height="${s.capture.height}" loading="lazy" alt="${esc(s.capture.alt)}">
             <span>View full size ${icon('out')}</span>
           </a>
           <figcaption>${esc(s.capture.caption)}</figcaption>
@@ -62,7 +63,7 @@ ${s.steps.map(([label, detail], step) => `          <li>
           <p>${s.limits}</p>
           <p>${s.check}</p>
           <div class="actions">
-            ${external(repo + '/blob/main/' + s.sourcePath, s.sourceLabel)}
+            ${[[s.sourceLabel, 'blob/main/' + s.sourcePath], ...(s.checks || [])].map(([label, path]) => external(repo + '/' + path, label)).join('\n            ')}
             ${external(repo, 'Repository')}
           </div>
         </div>
@@ -89,3 +90,8 @@ function output(file, html) {
 if (!check) mkdirSync(new URL('../projects/', import.meta.url), { recursive: true });
 output('index.html', page(homepage()));
 studies.forEach((s, i) => output(`projects/${s.slug}.html`, page(caseStudy(s, i), s)));
+output('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[null, ...studies].map(study => `  <url><loc>${esc(pageUrl(study))}</loc></url>`).join('\n')}
+</urlset>
+`);

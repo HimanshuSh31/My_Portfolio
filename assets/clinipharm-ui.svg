@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 364" role="img" aria-labelledby="heading">
+  <title id="heading">Stock example. 12 units before checkout, 7 pending, 12 after rollback.</title>
+  <rect width="1320" height="364" fill="#073d34"/>
+  <g text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">
+    <g fill="#d6f6e9" font-size="32">
+      <text x="220" y="82">Before checkout</text><text x="660" y="82">Inside transaction</text><text x="1100" y="82">After rollback</text>
+    </g>
+    <g fill="#fff" font-size="119" font-weight="600">
+      <text x="220" y="227">12</text><text x="660" y="227" fill="#ffe6a3">7</text><text x="1100" y="227" fill="#bef8a6">12</text>
+    </g>
+    <g fill="#d6f6e9" font-size="31"><text x="220" y="301">Units in stock</text><text x="660" y="301">5 units deducted</text><text x="1100" y="301">Stock restored</text></g>
+  </g>
+  <path d="M370 184h136m-24-24 24 24-24 24m328-24h136m-24-24 24 24-24 24" fill="none" stroke="#89d4ab" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

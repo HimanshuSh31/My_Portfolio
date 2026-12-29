@@ -4,10 +4,11 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright-core';
 import axe from 'axe-core';
+import { archive, studies } from '../_build/content.mjs';
 
 const origin = 'https://portfolio.test/My_Portfolio/';
 const viewports = [[320,640],[360,800],[390,844],[768,1024],[844,390],[1024,768],[1366,768],[1920,1080]];
-const files = ['index.html', 'style.css', 'script.js', 'projects/aegis.html', 'projects/nova.html', 'projects/movie.html'];
+const files = ['index.html', 'style.css', 'script.js', ...studies.map(s => `projects/${s.slug}.html`)];
 
 async function open(browser, width, height, options = {}) {
   const page = await browser.newPage({
@@ -85,7 +86,7 @@ async function viewport(browser, width, height, deep) {
     await page.goto(origin);
     await geometry(page);
     await page.locator('#show-all').click();
-    assert.equal(await page.locator('#archive li:visible').count(), 8);
+    assert.equal(await page.locator('#archive li:visible').count(), archive.length);
     await geometry(page);
     await page.locator('#show-all').click();
     assert.equal(await page.locator('#archive li:visible').count(), 0);
@@ -146,7 +147,7 @@ async function testFallback(browser, javaScriptEnabled) {
     assert.equal(await page.locator('#toggle-dark').getAttribute('aria-pressed'), 'true');
   } else {
     assert(await page.locator('nav').isVisible());
-    assert.equal(await page.locator('#archive li:visible').count(),8);
+    assert.equal(await page.locator('#archive li:visible').count(),archive.length);
     await page.route('https://formspree.io/**', r => r.fulfill({contentType:'text/plain',body:'Mock'}));
     await fill(page);
     const request = page.waitForRequest('https://formspree.io/**');

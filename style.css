@@ -106,8 +106,8 @@ img { display: block; max-width: 100%; height: auto; }
 .hero, .case-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--gap); padding-block: clamp(3rem, 5vw, 4rem); }
 .availability { gap: .55rem; font-size: .9rem; font-weight: 500; line-height: 1.4; }
 .availability::before { content: ""; width: .55rem; height: .55rem; background: light-dark(#009461, #a7f5b9); border-radius: 50%; box-shadow: 0 0 0 4px var(--pale); margin-inline: 4px; flex: none; }
-.intro h1 { margin: 1.4rem 0; line-height: 1; letter-spacing: -.052em; }
-.intro em { color: var(--pine); }
+.intro h1 { margin: 1.4rem 0; line-height: 1.04; letter-spacing: -.052em; font-size: clamp(2.25rem, 5.35vw, 4.6rem); }
+.intro em { display: block; color: var(--pine); }
 .intro-copy { font-size: clamp(1rem, 1.55vw, 1.2rem); max-width: 39ch; line-height: 1.55; letter-spacing: -.012em; }
 .cover {
   position: relative;
@@ -272,7 +272,7 @@ mark { background: #d5f776; color: #123321; }
   .hero, .case-hero, .contact, .split { grid-template-columns: 1fr; gap: 2rem; }
   .hero, .case-hero { padding-block: 2.25rem; }
   .availability { font-size: .84rem; gap: .4rem; }
-  .intro h1 { font-size: clamp(2.75rem, 12.65vw, 4.75rem); margin: 1.15rem 0; }
+  .intro h1 { font-size: clamp(2.1rem, 11.5vw, 4.75rem); margin: 1.15rem 0; }
   .intro-copy { max-width: 44ch; }
   .cover-top { font-size: clamp(.67rem, 2.9vw, .95rem); }
   .cover-bottom strong { font-size: clamp(1.4rem, 6.3vw, 2.2rem); }

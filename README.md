@@ -2,7 +2,7 @@
 
 # 🌐 Himanshu Sharma — Portfolio Website
 
-**A fast, accessible static engineering portfolio featuring deep-dive technical case studies, an 8-project archive, dark/light themes, and automated Playwright + axe-core verification.**
+**Himanshu Sharma’s Python backend portfolio with four technical case studies, seven additional projects and automated Playwright and axe-core checks.**
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
@@ -29,12 +29,13 @@ A static personal engineering portfolio designed for zero-runtime-bloat performa
 | Case Study | Engineering Focus | Page |
 | :--- | :--- | :--- |
 | **AegisPact.AI** | Contract parsing, hybrid keyword + vector retrieval, citations, and evaluation | [`projects/aegis.html`](projects/aegis.html) |
+| **Clinipharm IQ** | SQL transactions, inventory updates and rollback tests with pytest | [`projects/clinipharm.html`](projects/clinipharm.html) |
 | **OnBoard NOVA** | Employee onboarding workflows, document selection, and conversational assistant architecture | [`projects/nova.html`](projects/nova.html) |
 | **Movie Recommendation** | Content-based recommendation engine with TF-IDF vectorization and cosine similarity | [`projects/movie.html`](projects/movie.html) |
 
 ### Additional Engineering Archive & Profile Sections
 
-- **8-Project Archive:** Covers *Clinipharm IQ*, *Customer is King*, *Personal Wealth Manager*, *Bike Showroom Management* (VB.NET & MS Access), *Face Detection*, *Music Recommendation*, *Tic-Tac-Toe*, and *Stone Paper Scissors*.
+- **Seven more projects** include *Customer is King*, *Personal Wealth Manager*, *Bike Showroom Management* (VB.NET & MS Access), *Face Detection*, *Music Recommendation*, *Tic-Tac-Toe* and *Stone Paper Scissors*.
 - **Background & Credentials:** Experience across IPCS Global, Soul AI, and Outlier; education, conference presentations, technical toolkit, five certificates, and three Credly digital badges.
 - **Contact Form:** Integrated Formspree POST form with progressive client-side validation and clipboard email copy.
 
@@ -71,7 +72,7 @@ Pages are generated via a zero-dependency Node.js 20+ standard-library build pip
    node _build/build.mjs
    node _build/build.mjs --check
    ```
-   Commit updated `index.html`, `projects/*.html`, and assets when publishing to GitHub Pages.
+   Run `node _tests/seo.mjs` to check canonical URLs, structured data and social cards. Commit the generated `index.html`, `projects/*.html`, `sitemap.xml` and assets together. Keep the Google verification file at the publishing root for Search Console.
 
 ---
 

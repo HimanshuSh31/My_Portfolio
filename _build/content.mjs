@@ -6,13 +6,17 @@ export const profile = {
   resume: 'https://drive.google.com/file/d/1Xr_fhy5CY-QzUOT7k8hc5aU-5EvbJKll/view?usp=sharing',
   form: 'https://formspree.io/f/xjkowqyp',
   base: 'https://himanshush31.github.io/My_Portfolio/',
-  intro: 'I build software that finds clauses in contracts, answers onboarding questions and recommends films.'
+  role: 'Python Backend Developer',
+  description: 'Himanshu Sharma, Python backend developer in Raipur, India. Explore FastAPI, SQL and PostgreSQL projects with source code, tests and engineering notes.',
+  intro: 'I’m Himanshu Sharma. I build Python backends with FastAPI and PostgreSQL, from contract search APIs to checkout systems that keep inventory accurate.'
 };
 
 export const studies = [
   {
     slug: 'aegis', name: 'AegisPact.AI', repo: 'AegisPact.AI',
-    topic: 'Document search', stack: 'Python · RAG',
+    topic: 'Document search', stack: 'FastAPI · Qdrant',
+    title: 'AegisPact.AI – FastAPI contract search',
+    description: 'How I built contract search with FastAPI, BM25 and Qdrant, combined keyword and vector rankings, and linked results back to the original PDF page.',
     subtitle: 'Contract analysis with hybrid search',
     problem: 'A reviewer needs to find the clause that answers a question and check its exact wording, even in a long scanned agreement.',
     built: 'I built a pipeline that extracts page content, retrieves relevant passages and attaches source references to each finding. A reviewer can trace a proposed answer back to the document.',
@@ -43,7 +47,44 @@ export const studies = [
     sourcePath: 'backend/app/rag_engine.py', sourceLabel: 'Retrieval code'
   },
   {
+    slug: 'clinipharm', name: 'Clinipharm IQ', repo: 'Clinipharm_IQ',
+    topic: 'Order processing', stack: 'Python · SQL · pytest',
+    title: 'Clinipharm IQ – SQL transactions and rollback tests',
+    description: 'How I used SQL transactions and pytest in a Python pharmacy app to keep stock unchanged when a checkout fails. Includes the regression test and CI run.',
+    subtitle: 'Keeping stock accurate when checkout fails',
+    problem: 'A customer orders two items. The first is in stock, but the second ID no longer exists. If the first stock change survives the failed checkout, the pharmacy loses track of inventory.',
+    built: 'I wrote a Python checkout function that saves the order, its line items and the stock changes in one SQL transaction. I tested a missing item and insufficient stock separately.',
+    tools: ['Python', 'SQL', 'SQLite', 'PostgreSQL', 'pytest', 'GitHub Actions'],
+    capture: {
+      extension: 'svg', height: 364,
+      alt: 'Illustrative stock count of 12 falls to 7 inside the transaction and returns to 12 after the missing ID triggers a rollback.',
+      caption: 'The starting count of 12 is illustrative. The test reads the starting count from its fixture and compares it with the count after checkout.'
+    },
+    example: {
+      label: 'Regression test · Order ORD-004',
+      question: 'What happens to the first five units?',
+      before: 'The second product ID is missing. Checkout fails and the first product’s stock ',
+      highlight: 'stays unchanged', after: '.',
+      note: 'I check the return value and compare two stock counts before and after the call. A failure message alone would miss a partial stock update.'
+    },
+    steps: [
+      ['Start the order', 'Look up the customer and insert the order header.'],
+      ['Update stock', 'Insert each line and subtract its quantity only when enough stock remains.'],
+      ['Handle failure', 'If a line fails, roll back the transaction. Commit only after every line succeeds.'],
+      ['Check the result', 'Run the test with pytest through GitHub Actions and compare the stock counts.']
+    ],
+    decision: 'Why check stock in the update?',
+    reason: 'A separate check can become stale before the write. The SQL update includes the condition D_Qty >= requested quantity. If it updates zero rows, the function treats that as a failure and rolls back the order.',
+    limitsTitle: 'What does this test cover?',
+    limits: 'This test runs against an in-memory SQLite database. The app also supports PostgreSQL. I would repeat the test there and check that no order or line-item rows remain after the failure.',
+    check: 'Another useful test would have two buyers request the last unit at the same time. Only one order should succeed.',
+    sourcePath: 'tests/test_database.py#L195-L219', sourceLabel: 'Rollback test',
+    checks: [['Checkout code', 'blob/main/database.py#L767-L838'], ['CI run', 'actions/runs/28999671437']]
+  },
+  {
     slug: 'nova', name: 'OnBoard NOVA', repo: 'OnBoard_AI',
+    title: 'OnBoard NOVA – Python onboarding assistant',
+    description: 'How I built a Python and Streamlit onboarding assistant that matches employee questions to policy documents and passes the selected text to Gemini.',
     topic: 'Onboarding assistant', stack: 'Python · Streamlit',
     subtitle: 'Finding answers during the first week at work',
     problem: 'A new employee knows what they need to do. They may have no idea which policy, checklist or team has the answer.',
@@ -75,6 +116,8 @@ export const studies = [
   },
   {
     slug: 'movie', name: 'Movie Recommendation', repo: 'Movie_Recommendation_System',
+    title: 'Movie recommendations with Python and TF-IDF',
+    description: 'Explore a Python movie recommender using scikit-learn, TF-IDF and cosine similarity. See how cast, genres and keywords influence the results.',
     topic: 'Content similarity', stack: 'TF-IDF · Cosine',
     subtitle: 'What makes two films similar?',
     problem: 'A viewer can name one movie they love. How can a recommender suggest another film without a history of ratings?',
@@ -107,7 +150,6 @@ export const studies = [
 ];
 
 export const archive = [
-  { name: 'Clinipharm IQ', summary: 'Pharmacy inventory, customer records and order management.', stack: 'Python · SQL', repo: 'Clinipharm_IQ' },
   { name: 'Customer is King', summary: 'A brokerage simulation in which players make financial decisions as markets change.', stack: 'Unity · C# · Firebase' },
   { name: 'Personal Wealth Manager', summary: 'An offline desktop app for importing bank statements and charting personal finances.', stack: 'PyQt6 · SQLite · Plotly' },
   { name: 'Bike Showroom Management', summary: 'A desktop application for tracking showroom inventory, sales and customer records.', stack: 'Visual Basic .NET · Access', repo: 'Bike_Showroom_Management' },

@@ -17,11 +17,11 @@ try {
       name.textContent=profile.name;
       const title=document.createElement('h1');
       title.style.cssText='font-size:86px;line-height:1.03';
-      title.textContent=study?.name||'AI & software engineer.';
+      title.textContent=study?.name||profile.role;
       title.style.overflowWrap='normal';
       const detail=document.createElement('div');
       detail.style.cssText='font-size:28px;line-height:1.36;margin-top:30px';
-      detail.textContent=study?.subtitle||'Document search, onboarding and film recommendations.';
+      detail.textContent=study?.subtitle||'FastAPI, PostgreSQL and SQL testing. Projects and engineering notes.';
       const img=new Image();
       img.src='assets/'+(study?.slug||'aegis')+'.svg';
       img.style.cssText='width:485px;border-radius:20px';
