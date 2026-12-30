@@ -14,24 +14,25 @@ export const profile = {
 export const studies = [
   {
     slug: 'aegis', name: 'AegisPact.AI', repo: 'AegisPact.AI',
-    topic: 'Document search', stack: 'FastAPI · Qdrant',
+    topic: 'Find a clause and its source page', stack: 'FastAPI · Qdrant',
     title: 'AegisPact.AI – FastAPI contract search',
     description: 'How I built contract search with FastAPI, BM25 and Qdrant, combined keyword and vector rankings, and linked results back to the original PDF page.',
     subtitle: 'Contract analysis with hybrid search',
     problem: 'A reviewer needs to find the clause that answers a question and check its exact wording, even in a long scanned agreement.',
     built: 'I built a pipeline that extracts page content, retrieves relevant passages and attaches source references to each finding. A reviewer can trace a proposed answer back to the document.',
     tools: ['Python', 'FastAPI', 'BM25', 'Qdrant', 'Ragas'],
-    capture: {
-      height: 386,
-      alt: 'The citations explorer with Sample agreement.pdf selected and a question about notice periods.',
-      caption: 'The search form rendered with a sample contract. Selecting the agreement first keeps the search tied to a specific document.'
-    },
     example: {
-      label: 'Illustrative contract · Section 7.2',
-      question: 'How much notice is required?',
-      before: 'Either party may terminate this agreement by giving the other party ',
-      highlight: '30 days’ written notice', after: '.',
-      note: 'The phrase specifies both the time period and the form of notice. A summary that only returned “30 days” would drop a condition.'
+      action: 'See search results',
+      label: 'First result · Sample lease · Page 1 of 2',
+      question: 'When is rent due?',
+      before: '“This lease begins on Jan 1st 2026. The monthly rental rate is $5000. ',
+      highlight: 'Rent must be paid by the 5th of each month.', after: '”',
+      note: 'I ran the search on a two-page lease from the test suite. Page 1 covers rent. Page 2 covers data security. With Qdrant and Ollama offline, the engine combined BM25 keyword matches with mock vectors stored in memory.',
+      comparison: {
+        rephrased: 'When must the rent be paid each month?',
+        scores: [['0.032787', '0.032258'], ['0.032522', '0.032522']],
+        caption: 'The first query ranked the rent clause higher. With the longer question, the keyword and vector rankings disagreed, so the two pages tied. A higher score means a passage ranked closer to the top across both searches.'
+      }
     },
     steps: [
       ['Parse the document', 'Extract text and layout, using OCR when a page is scanned.'],
@@ -41,32 +42,35 @@ export const studies = [
     ],
     decision: 'Why combine two kinds of search?',
     reason: 'A clause number is an excellent keyword, but a reviewer asking about “ending early” may need a passage headed “Termination”. Combining the rankings preserves precise matches while allowing for different wording.',
-    limitsTitle: 'What counts as evidence?',
-    limits: 'The evaluation code uses Ragas to assess faithfulness, answer relevance and context recall. It also has an offline fallback based on word overlap and response length. Those fallback scores cannot establish that an answer is correct.',
-    check: 'A contract may have separate rules for termination and nonrenewal. I would check whether the system retrieves both clauses and whether the cited clause actually applies to the question.',
-    sourcePath: 'backend/app/rag_engine.py', sourceLabel: 'Retrieval code'
+    limitsTitle: 'What does this run show?',
+    limits: 'I checked which passage came back first and whether its page number matched the lease. I did not generate or grade an answer. The mock vectors let me test the ranking code but cannot measure semantic search quality.',
+    check: 'To evaluate answers, I would run the same questions with real embeddings and check each generated claim against the cited text.',
+    sourcePath: 'backend/tests/test_ocr_chat.py#L57-L63', sourceLabel: 'Sample lease',
+    checks: [['Retrieval code', 'blob/main/backend/app/rag_engine.py#L301-L350']]
   },
   {
     slug: 'clinipharm', name: 'Clinipharm IQ', repo: 'Clinipharm_IQ',
-    topic: 'Order processing', stack: 'Python · SQL · pytest',
+    topic: 'Roll back a failed checkout', stack: 'Python · SQL · pytest',
     title: 'Clinipharm IQ – SQL transactions and rollback tests',
-    description: 'How I used SQL transactions and pytest in a Python pharmacy app to keep stock unchanged when a checkout fails. Includes the regression test and CI run.',
+    description: 'Follow a failed pharmacy checkout from 100 units to 95 and back to 100. See the SQL transaction, pytest regression test and GitHub Actions workflow.',
     subtitle: 'Keeping stock accurate when checkout fails',
     problem: 'A customer orders two items. The first is in stock, but the second ID no longer exists. If the first stock change survives the failed checkout, the pharmacy loses track of inventory.',
     built: 'I wrote a Python checkout function that saves the order, its line items and the stock changes in one SQL transaction. I tested a missing item and insufficient stock separately.',
     tools: ['Python', 'SQL', 'SQLite', 'PostgreSQL', 'pytest', 'GitHub Actions'],
     capture: {
       extension: 'svg', height: 364,
-      alt: 'Illustrative stock count of 12 falls to 7 inside the transaction and returns to 12 after the missing ID triggers a rollback.',
-      caption: 'The starting count of 12 is illustrative. The test reads the starting count from its fixture and compares it with the count after checkout.'
+      alt: 'Aspirin stock starts at 100 units, temporarily drops to 95, then returns to 100 after rollback.',
+      caption: 'I traced the update inside SQLite to see the temporary count of 95. The regression test compares the counts before and after checkout. It also checks that ibuprofen stays at 50 units.'
     },
     example: {
+      action: 'Checkout walkthrough',
       label: 'Regression test · Order ORD-004',
       question: 'What happens to the first five units?',
-      before: 'The second product ID is missing. Checkout fails and the first product’s stock ',
-      highlight: 'stays unchanged', after: '.',
-      note: 'I check the return value and compare two stock counts before and after the call. A failure message alone would miss a partial stock update.'
+      before: 'The first line deducts five units of aspirin. The second uses an unknown product ID. The rollback ',
+      highlight: 'restores all five units', after: '.',
+      note: 'Checkout returns False. To check for a partial update, I read the inventory again. Both products have their original counts.'
     },
+    demo: 'https://clinipharm-iq.streamlit.app/',
     steps: [
       ['Start the order', 'Look up the customer and insert the order header.'],
       ['Update stock', 'Insert each line and subtract its quantity only when enough stock remains.'],
@@ -76,10 +80,10 @@ export const studies = [
     decision: 'Why check stock in the update?',
     reason: 'A separate check can become stale before the write. The SQL update includes the condition D_Qty >= requested quantity. If it updates zero rows, the function treats that as a failure and rolls back the order.',
     limitsTitle: 'What does this test cover?',
-    limits: 'This test runs against an in-memory SQLite database. The app also supports PostgreSQL. I would repeat the test there and check that no order or line-item rows remain after the failure.',
+    limits: 'The regression test runs in SQLite and checks the return value and both stock counts. In a separate run, I also checked the order and line-item tables. Neither contained a row for ORD-004 after rollback. I would repeat those checks on PostgreSQL.',
     check: 'Another useful test would have two buyers request the last unit at the same time. Only one order should succeed.',
-    sourcePath: 'tests/test_database.py#L195-L219', sourceLabel: 'Rollback test',
-    checks: [['Checkout code', 'blob/main/database.py#L767-L838'], ['CI run', 'actions/runs/28999671437']]
+    sourcePath: 'tests/test_database.py#L200-L218', sourceLabel: 'Rollback test',
+    checks: [['Checkout code', 'blob/main/database.py#L767-L838'], ['CI workflow', 'actions/workflows/ci.yml']]
   },
   {
     slug: 'nova', name: 'OnBoard NOVA', repo: 'OnBoard_AI',
@@ -96,10 +100,14 @@ export const studies = [
       caption: 'A preview of the document cards using the app’s public styles. New hires can browse guides directly when they know which document they need.'
     },
     example: {
-      label: 'Illustrative conversation · Fictional company',
-      question: 'Where do I request access to a team folder?',
-      before: 'Open the ', highlight: 'IT access request form', after: ' and include the folder name, your team and the access level you need.',
-      note: 'A useful answer gives the employee a next step and a document to check. In this example, the source would be the IT setup guide.'
+      action: 'Compare questions',
+      label: 'Document selection · 16 keywords',
+      question: 'Which document does Gemini receive?',
+      routes: [
+        ['How do I update payroll?', 'payroll_faq.txt', 'The word “payroll” selects the payroll FAQ.'],
+        ['Where do I request access to a team folder?', 'allatone.txt', 'None of the 16 keywords match. The app sends the general summary, so the assistant may miss the IT setup guide.']
+      ],
+      note: 'I tested the routing function by itself. The app uses the selected file as context for Gemini. You can open either file above to check the source text.'
     },
     steps: [
       ['Ask a question', 'Enter a request in the Streamlit chat.'],
@@ -112,7 +120,7 @@ export const studies = [
     limitsTitle: 'What if a policy is missing?',
     limits: 'When no keyword matches, the app uses a general summary. That summary can lack details from the original policy. A plausible reply alone is insufficient evidence of an entitlement or approval.',
     check: 'I would test a known policy, a paraphrase and a question the handbook cannot answer. The last case is where explicit escalation to a human would matter most.',
-    sourcePath: 'streamlit_app.py', sourceLabel: 'Streamlit app code'
+    sourcePath: 'streamlit_app.py#L202-L234', sourceLabel: 'Routing code'
   },
   {
     slug: 'movie', name: 'Movie Recommendation', repo: 'Movie_Recommendation_System',
@@ -126,26 +134,35 @@ export const studies = [
     capture: {
       height: 435,
       alt: 'Notebook output for Pacific Rim, followed by Monsters vs Aliens and Hellboy II.',
-      caption: 'Output from the notebook. The query film ranks first because it matches itself. A viewer-facing list should skip that first result.'
+      caption: 'Raw notebook output. Pacific Rim ranks first because the film matches its own metadata. The list above removes that one ID and keeps the remaining order.'
     },
     example: {
-      label: 'Notebook example · Pacific Rim',
+      action: 'See recommendations',
+      label: 'Filtered results · Pacific Rim',
       question: 'What should I watch after Pacific Rim?',
-      before: 'The first different title in the ranking is ', highlight: 'Monsters vs Aliens', after: ', followed by Hellboy II: The Golden Army.',
-      note: 'The list reflects overlap in film metadata. Two people who enter the same title get the same suggestions, even if they enjoyed different parts of the movie.'
+      // First four rows of the notebook output, joined to movies.csv by title.
+      inputId: 68726,
+      ranking: [
+        [68726, 'Pacific Rim'],
+        [15512, 'Monsters vs Aliens'],
+        [11253, 'Hellboy II: The Golden Army'],
+        [1487, 'Hellboy']
+      ],
+      note: 'Pacific Rim and Monsters vs Aliens both have “giant robot” in their keywords. They also share the Adventure and Science Fiction genres. Those terms contribute to the similarity score.'
     },
     steps: [
       ['Collect attributes', 'Join each film’s text features into one description.'],
       ['Weight terms', 'Use TF-IDF to give distinctive terms more influence.'],
       ['Match a title', 'Use fuzzy string matching to account for spelling variations.'],
-      ['Rank similar films', 'Look up the movie in a precomputed cosine similarity matrix.']
+      ['Rank similar films', 'Sort by cosine similarity. For the list on this page, I exclude the input film by its ID before taking the first three results.']
     ],
     decision: 'Why compare the content?',
     reason: 'Content-based filtering can work with a single favorite title. It also makes the features behind a match easier to inspect. The system cannot infer personal taste from viewing patterns it never receives.',
     limitsTitle: 'Where the ranking can mislead',
     limits: 'Sparse descriptions can leave a director or a common genre doing most of the work. A fuzzy title match can also select the wrong remake. Both problems change the result before a viewer sees it.',
     check: 'A useful check is to compare the same query with and without keywords, inspect what moves in the list and verify which title was selected. The full similarity matrix also grows quadratically with the number of films.',
-    sourcePath: 'Movie%20Recommendation%20Project.ipynb', sourceLabel: 'Notebook'
+    sourcePath: 'Movie%20Recommendation%20Project.ipynb', sourceLabel: 'Notebook',
+    checks: [['Movie metadata', 'blob/main/movies.csv']]
   }
 ];
 

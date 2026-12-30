@@ -112,7 +112,7 @@ export function homepage() {
   const flagship = studies[0];
   return `    <div class="hero">
       <div class="intro">
-        <p class="availability">Available remotely now <span>·</span> India and the UAE</p>
+        <p class="availability">Remote from India now. Open to UAE relocation after graduation.</p>
         <h1>Python backend <em>developer.</em></h1>
         <p class="intro-copy">${me.intro}</p>
         <div class="actions">

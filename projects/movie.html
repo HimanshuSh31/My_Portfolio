@@ -66,8 +66,8 @@
           <h1>Movie Recommendation</h1>
           <p class="lead">What makes two films similar?</p>
           <div class="actions">
-            <a class="primary" href="https://github.com/HimanshuSh31/Movie_Recommendation_System" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-            <a class="text-link" href="#example">See example <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a class="primary" href="#example">See recommendations <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a class="text-link" href="https://github.com/HimanshuSh31/Movie_Recommendation_System" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </div>
         </div>
         <img width="440" height="384" src="../assets/movie.svg" alt="">
@@ -82,17 +82,26 @@
         </div>
       </section>
       <section class="example" id="example">
-        <p class="eyebrow">Notebook example · Pacific Rim</p>
+        <p class="eyebrow">Filtered results · Pacific Rim</p>
         <h2>What should I watch after Pacific Rim?</h2>
-        <p class="extract">The first different title in the ranking is <mark>Monsters vs Aliens</mark>, followed by Hellboy II: The Golden Army.</p>
-        <p>The list reflects overlap in film metadata. Two people who enter the same title get the same suggestions, even if they enjoyed different parts of the movie.</p>
+        <p class="filter-note">Excluding Pacific Rim (movie ID 68726)</p>
+        <ol class="picks">
+          <li>Monsters vs Aliens</li>
+          <li>Hellboy II: The Golden Army</li>
+          <li>Hellboy</li>
+        </ol>
+        <p>Pacific Rim and Monsters vs Aliens both have “giant robot” in their keywords. They also share the Adventure and Science Fiction genres. Those terms contribute to the similarity score.</p>
         <figure>
           <a href="../assets/movie-ui.png" target="_blank" rel="noopener">
             <img src="../assets/movie-ui.png" width="1320" height="435" loading="lazy" alt="Notebook output for Pacific Rim, followed by Monsters vs Aliens and Hellboy II.">
             <span>View full size <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
           </a>
-          <figcaption>Output from the notebook. The query film ranks first because it matches itself. A viewer-facing list should skip that first result.</figcaption>
+          <figcaption>Raw notebook output. Pacific Rim ranks first because the film matches its own metadata. The list above removes that one ID and keeps the remaining order.</figcaption>
         </figure>
+        <div class="actions sources">
+          <a class="text-link" href="https://github.com/HimanshuSh31/Movie_Recommendation_System/blob/main/Movie%20Recommendation%20Project.ipynb" target="_blank" rel="noopener noreferrer">Notebook <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="text-link" href="https://github.com/HimanshuSh31/Movie_Recommendation_System/blob/main/movies.csv" target="_blank" rel="noopener noreferrer">Movie metadata <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
       </section>
       <section class="block flow">
         <h2>How it works</h2>
@@ -115,7 +124,7 @@
           <li>
             <span class="eyebrow" aria-hidden="true">04</span>
             <h3>Rank similar films</h3>
-            <p>Look up the movie in a precomputed cosine similarity matrix.</p>
+            <p>Sort by cosine similarity. For the list on this page, I exclude the input film by its ID before taking the first three results.</p>
           </li>
         </ol>
       </section>
@@ -127,7 +136,6 @@
           <p>Sparse descriptions can leave a director or a common genre doing most of the work. A fuzzy title match can also select the wrong remake. Both problems change the result before a viewer sees it.</p>
           <p>A useful check is to compare the same query with and without keywords, inspect what moves in the list and verify which title was selected. The full similarity matrix also grows quadratically with the number of films.</p>
           <div class="actions">
-            <a class="text-link" href="https://github.com/HimanshuSh31/Movie_Recommendation_System/blob/main/Movie%20Recommendation%20Project.ipynb" target="_blank" rel="noopener noreferrer">Notebook <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
             <a class="text-link" href="https://github.com/HimanshuSh31/Movie_Recommendation_System" target="_blank" rel="noopener noreferrer">Repository <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </div>
         </div>

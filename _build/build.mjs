@@ -4,11 +4,54 @@ import { profile, studies } from './content.mjs';
 import { icon, count, external, page, pageUrl, esc } from './layout.mjs';
 import { homepage } from './home.mjs';
 
+function result(example, repo) {
+  if (example.routes) {
+    return `<dl class="routes">
+${example.routes.map(([query, file, reason]) => `          <div>
+            <dt>${esc(query)}</dt>
+            <dd>${external(repo + '/blob/main/data/' + file, file)}<p>${esc(reason)}</p></dd>
+          </div>`).join('\n')}
+        </dl>`;
+  }
+  if (example.ranking) {
+    const picks = example.ranking.filter(([id]) => id !== example.inputId).slice(0, 3);
+    return `<p class="filter-note">Excluding Pacific Rim (movie ID ${example.inputId})</p>
+        <ol class="picks">
+${picks.map(([, title]) => `          <li>${esc(title)}</li>`).join('\n')}
+        </ol>`;
+  }
+  return `<p class="extract">${esc(example.before)}<mark>${esc(example.highlight)}</mark>${esc(example.after)}</p>`;
+}
+
+function evidence({ example, capture, slug }) {
+  if (example.comparison) {
+    const { rephrased, scores, caption } = example.comparison;
+    return `<figure class="rankings">
+          <table>
+            <caption>Reciprocal rank fusion scores</caption>
+            <thead><tr><th scope="col">Query</th><th scope="col">Page 1</th><th scope="col">Page 2</th></tr></thead>
+            <tbody>
+${[example.question, rephrased].map((query, i) => `              <tr><th scope="row">${esc(query)}</th><td>${scores[i][0]}</td><td>${scores[i][1]}</td></tr>`).join('\n')}
+            </tbody>
+          </table>
+          <figcaption>${esc(caption)}</figcaption>
+        </figure>`;
+  }
+  const illustration = `../assets/${slug}-ui.${capture.extension || 'png'}`;
+  return `<figure>
+          <a href="${illustration}" target="_blank" rel="noopener">
+            <img src="${illustration}" width="1320" height="${capture.height}" loading="lazy" alt="${esc(capture.alt)}">
+            <span>View full size ${icon('out')}</span>
+          </a>
+          <figcaption>${esc(capture.caption)}</figcaption>
+        </figure>`;
+}
+
 function caseStudy(s, index) {
   const next = studies[(index + 1) % studies.length];
   const repo = profile.github + '/' + s.repo;
   const example = s.example;
-  const illustration = `../assets/${s.slug}-ui.${s.capture.extension || 'png'}`;
+  const sources = [[s.sourceLabel, 'blob/main/' + s.sourcePath], ...(s.checks || [])];
   return `    <article class="study ${s.slug}">
       <header class="case-hero">
         <div>
@@ -17,8 +60,8 @@ function caseStudy(s, index) {
           <h1>${s.name}</h1>
           <p class="lead">${s.subtitle}</p>
           <div class="actions">
-            ${external(repo, 'View on GitHub', 'primary')}
-            <a class="text-link" href="#example">See example ${icon('arrow')}</a>
+            <a class="primary" href="#example">${esc(example.action)} ${icon('arrow')}</a>
+            ${s.demo ? `<div class="demo">${external(s.demo, 'Streamlit demo')}<small>May need to wake up.</small></div>` : external(repo, 'View on GitHub')}
           </div>
         </div>
         <img width="440" height="384" src="../assets/${s.slug}.svg" alt="">
@@ -35,15 +78,12 @@ function caseStudy(s, index) {
       <section class="example" id="example">
         <p class="eyebrow">${example.label}</p>
         <h2>${example.question}</h2>
-        <p class="extract">${example.before}<mark>${example.highlight}</mark>${example.after}</p>
-        <p>${example.note}</p>
-        <figure>
-          <a href="${illustration}" target="_blank" rel="noopener">
-            <img src="${illustration}" width="1320" height="${s.capture.height}" loading="lazy" alt="${esc(s.capture.alt)}">
-            <span>View full size ${icon('out')}</span>
-          </a>
-          <figcaption>${esc(s.capture.caption)}</figcaption>
-        </figure>
+        ${result(example, repo)}
+        <p>${esc(example.note)}</p>
+        ${evidence(s)}
+        <div class="actions sources">
+          ${sources.map(([label, path]) => external(repo + '/' + path, label)).join('\n          ')}
+        </div>
       </section>
       <section class="block flow">
         <h2>How it works</h2>
@@ -63,7 +103,6 @@ ${s.steps.map(([label, detail], step) => `          <li>
           <p>${s.limits}</p>
           <p>${s.check}</p>
           <div class="actions">
-            ${[[s.sourceLabel, 'blob/main/' + s.sourcePath], ...(s.checks || [])].map(([label, path]) => external(repo + '/' + path, label)).join('\n            ')}
             ${external(repo, 'Repository')}
           </div>
         </div>

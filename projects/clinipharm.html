@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Clinipharm IQ – SQL transactions and rollback tests | Himanshu Sharma</title>
-  <meta name="description" content="How I used SQL transactions and pytest in a Python pharmacy app to keep stock unchanged when a checkout fails. Includes the regression test and CI run.">
+  <meta name="description" content="Follow a failed pharmacy checkout from 100 units to 95 and back to 100. See the SQL transaction, pytest regression test and GitHub Actions workflow.">
   <meta name="author" content="Himanshu Sharma">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://himanshush31.github.io/My_Portfolio/projects/clinipharm.html">
@@ -16,17 +16,17 @@
   <meta property="og:site_name" content="Himanshu Sharma">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Clinipharm IQ – SQL transactions and rollback tests | Himanshu Sharma">
-  <meta property="og:description" content="How I used SQL transactions and pytest in a Python pharmacy app to keep stock unchanged when a checkout fails. Includes the regression test and CI run.">
+  <meta property="og:description" content="Follow a failed pharmacy checkout from 100 units to 95 and back to 100. See the SQL transaction, pytest regression test and GitHub Actions workflow.">
   <meta property="og:image" content="https://himanshush31.github.io/My_Portfolio/assets/share-clinipharm.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Clinipharm IQ – SQL transactions and rollback tests | Himanshu Sharma">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Clinipharm IQ – SQL transactions and rollback tests | Himanshu Sharma">
-  <meta name="twitter:description" content="How I used SQL transactions and pytest in a Python pharmacy app to keep stock unchanged when a checkout fails. Includes the regression test and CI run.">
+  <meta name="twitter:description" content="Follow a failed pharmacy checkout from 100 units to 95 and back to 100. See the SQL transaction, pytest regression test and GitHub Actions workflow.">
   <meta name="twitter:image" content="https://himanshush31.github.io/My_Portfolio/assets/share-clinipharm.jpg">
   <meta name="twitter:image:alt" content="Clinipharm IQ – SQL transactions and rollback tests | Himanshu Sharma">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://himanshush31.github.io/My_Portfolio/projects/clinipharm.html","name":"Clinipharm IQ – SQL transactions and rollback tests | Himanshu Sharma","description":"How I used SQL transactions and pytest in a Python pharmacy app to keep stock unchanged when a checkout fails. Includes the regression test and CI run.","headline":"Clinipharm IQ – SQL transactions and rollback tests","author":{"@type":"Person","@id":"https://himanshush31.github.io/My_Portfolio/#person","name":"Himanshu Sharma","url":"https://himanshush31.github.io/My_Portfolio/","image":"https://himanshush31.github.io/My_Portfolio/assets/portrait-400.jpg","jobTitle":"Python Backend Developer","sameAs":["https://github.com/HimanshuSh31","https://www.linkedin.com/in/himanshush31/"],"knowsAbout":["Python","SQL","FastAPI","PostgreSQL","REST APIs"]},"image":"https://himanshush31.github.io/My_Portfolio/assets/share-clinipharm.jpg","mainEntityOfPage":"https://himanshush31.github.io/My_Portfolio/projects/clinipharm.html","about":{"@type":"SoftwareSourceCode","name":"Clinipharm IQ","codeRepository":"https://github.com/HimanshuSh31/Clinipharm_IQ","programmingLanguage":"Python"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://himanshush31.github.io/My_Portfolio/projects/clinipharm.html","name":"Clinipharm IQ – SQL transactions and rollback tests | Himanshu Sharma","description":"Follow a failed pharmacy checkout from 100 units to 95 and back to 100. See the SQL transaction, pytest regression test and GitHub Actions workflow.","headline":"Clinipharm IQ – SQL transactions and rollback tests","author":{"@type":"Person","@id":"https://himanshush31.github.io/My_Portfolio/#person","name":"Himanshu Sharma","url":"https://himanshush31.github.io/My_Portfolio/","image":"https://himanshush31.github.io/My_Portfolio/assets/portrait-400.jpg","jobTitle":"Python Backend Developer","sameAs":["https://github.com/HimanshuSh31","https://www.linkedin.com/in/himanshush31/"],"knowsAbout":["Python","SQL","FastAPI","PostgreSQL","REST APIs"]},"image":"https://himanshush31.github.io/My_Portfolio/assets/share-clinipharm.jpg","mainEntityOfPage":"https://himanshush31.github.io/My_Portfolio/projects/clinipharm.html","about":{"@type":"SoftwareSourceCode","name":"Clinipharm IQ","codeRepository":"https://github.com/HimanshuSh31/Clinipharm_IQ","programmingLanguage":"Python"}}</script>
   <script>
     try {
       const theme = localStorage.getItem('theme');
@@ -62,12 +62,12 @@
       <header class="case-hero">
         <div>
           <a href="../index.html#projects" class="return"><svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Selected work</a>
-          <p class="eyebrow">Project 02 · Order processing</p>
+          <p class="eyebrow">Project 02 · Roll back a failed checkout</p>
           <h1>Clinipharm IQ</h1>
           <p class="lead">Keeping stock accurate when checkout fails</p>
           <div class="actions">
-            <a class="primary" href="https://github.com/HimanshuSh31/Clinipharm_IQ" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-            <a class="text-link" href="#example">See example <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a class="primary" href="#example">Checkout walkthrough <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <div class="demo"><a class="text-link" href="https://clinipharm-iq.streamlit.app/" target="_blank" rel="noopener noreferrer">Streamlit demo <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><small>May need to wake up.</small></div>
           </div>
         </div>
         <img width="440" height="384" src="../assets/clinipharm.svg" alt="">
@@ -84,15 +84,20 @@
       <section class="example" id="example">
         <p class="eyebrow">Regression test · Order ORD-004</p>
         <h2>What happens to the first five units?</h2>
-        <p class="extract">The second product ID is missing. Checkout fails and the first product’s stock <mark>stays unchanged</mark>.</p>
-        <p>I check the return value and compare two stock counts before and after the call. A failure message alone would miss a partial stock update.</p>
+        <p class="extract">The first line deducts five units of aspirin. The second uses an unknown product ID. The rollback <mark>restores all five units</mark>.</p>
+        <p>Checkout returns False. To check for a partial update, I read the inventory again. Both products have their original counts.</p>
         <figure>
           <a href="../assets/clinipharm-ui.svg" target="_blank" rel="noopener">
-            <img src="../assets/clinipharm-ui.svg" width="1320" height="364" loading="lazy" alt="Illustrative stock count of 12 falls to 7 inside the transaction and returns to 12 after the missing ID triggers a rollback.">
+            <img src="../assets/clinipharm-ui.svg" width="1320" height="364" loading="lazy" alt="Aspirin stock starts at 100 units, temporarily drops to 95, then returns to 100 after rollback.">
             <span>View full size <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
           </a>
-          <figcaption>The starting count of 12 is illustrative. The test reads the starting count from its fixture and compares it with the count after checkout.</figcaption>
+          <figcaption>I traced the update inside SQLite to see the temporary count of 95. The regression test compares the counts before and after checkout. It also checks that ibuprofen stays at 50 units.</figcaption>
         </figure>
+        <div class="actions sources">
+          <a class="text-link" href="https://github.com/HimanshuSh31/Clinipharm_IQ/blob/main/tests/test_database.py#L200-L218" target="_blank" rel="noopener noreferrer">Rollback test <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="text-link" href="https://github.com/HimanshuSh31/Clinipharm_IQ/blob/main/database.py#L767-L838" target="_blank" rel="noopener noreferrer">Checkout code <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="text-link" href="https://github.com/HimanshuSh31/Clinipharm_IQ/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI workflow <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
       </section>
       <section class="block flow">
         <h2>How it works</h2>
@@ -124,12 +129,9 @@
         <div class="copy">
           <p>A separate check can become stale before the write. The SQL update includes the condition D_Qty >= requested quantity. If it updates zero rows, the function treats that as a failure and rolls back the order.</p>
           <h3>What does this test cover?</h3>
-          <p>This test runs against an in-memory SQLite database. The app also supports PostgreSQL. I would repeat the test there and check that no order or line-item rows remain after the failure.</p>
+          <p>The regression test runs in SQLite and checks the return value and both stock counts. In a separate run, I also checked the order and line-item tables. Neither contained a row for ORD-004 after rollback. I would repeat those checks on PostgreSQL.</p>
           <p>Another useful test would have two buyers request the last unit at the same time. Only one order should succeed.</p>
           <div class="actions">
-            <a class="text-link" href="https://github.com/HimanshuSh31/Clinipharm_IQ/blob/main/tests/test_database.py#L195-L219" target="_blank" rel="noopener noreferrer">Rollback test <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-            <a class="text-link" href="https://github.com/HimanshuSh31/Clinipharm_IQ/blob/main/database.py#L767-L838" target="_blank" rel="noopener noreferrer">Checkout code <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-            <a class="text-link" href="https://github.com/HimanshuSh31/Clinipharm_IQ/actions/runs/28999671437" target="_blank" rel="noopener noreferrer">CI run <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
             <a class="text-link" href="https://github.com/HimanshuSh31/Clinipharm_IQ" target="_blank" rel="noopener noreferrer">Repository <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </div>
         </div>

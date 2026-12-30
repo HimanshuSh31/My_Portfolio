@@ -111,7 +111,29 @@ async function viewport(browser, width, height, deep) {
       if (path.startsWith('projects/')) {
         await page.click('.case-hero a[href="#example"]');
         await belowHeader(page, '#example h2');
-        await page.locator('figure img').evaluate(img => img.decode());
+        if (path === 'projects/aegis.html') {
+          const rows = page.locator('#example tbody tr');
+          assert.equal(await rows.count(), 2);
+          assert.equal(await rows.first().locator('th').innerText(), await page.locator('#example h2').innerText());
+          const first = (await rows.first().locator('td').allTextContents()).map(Number);
+          assert(first[0] > first[1]);
+          const second = await rows.last().locator('td').allTextContents();
+          assert.equal(second[0], second[1]);
+        } else {
+          await page.locator('figure img').evaluate(img => img.decode());
+        }
+        if (path === 'projects/clinipharm.html') {
+          assert(await page.locator('#example a[href$="/actions/workflows/ci.yml"]').isVisible());
+          assert(await page.locator('.demo small').isVisible());
+        }
+        if (path === 'projects/nova.html') {
+          assert.deepEqual(await page.locator('.routes a').allInnerTexts().then(a => a.map(s => s.trim())),
+            ['payroll_faq.txt', 'allatone.txt']);
+        }
+        if (path === 'projects/movie.html') {
+          assert.deepEqual(await page.locator('.picks li').allTextContents(),
+            ['Monsters vs Aliens', 'Hellboy II: The Golden Army', 'Hellboy']);
+        }
       }
       await geometry(page);
       const image = await page.locator('meta[property="og:image"]').getAttribute('content');

@@ -66,8 +66,8 @@
           <h1>OnBoard NOVA</h1>
           <p class="lead">Finding answers during the first week at work</p>
           <div class="actions">
-            <a class="primary" href="https://github.com/HimanshuSh31/OnBoard_AI" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-            <a class="text-link" href="#example">See example <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a class="primary" href="#example">Compare questions <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a class="text-link" href="https://github.com/HimanshuSh31/OnBoard_AI" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </div>
         </div>
         <img width="440" height="384" src="../assets/nova.svg" alt="">
@@ -82,10 +82,19 @@
         </div>
       </section>
       <section class="example" id="example">
-        <p class="eyebrow">Illustrative conversation · Fictional company</p>
-        <h2>Where do I request access to a team folder?</h2>
-        <p class="extract">Open the <mark>IT access request form</mark> and include the folder name, your team and the access level you need.</p>
-        <p>A useful answer gives the employee a next step and a document to check. In this example, the source would be the IT setup guide.</p>
+        <p class="eyebrow">Document selection · 16 keywords</p>
+        <h2>Which document does Gemini receive?</h2>
+        <dl class="routes">
+          <div>
+            <dt>How do I update payroll?</dt>
+            <dd><a class="text-link" href="https://github.com/HimanshuSh31/OnBoard_AI/blob/main/data/payroll_faq.txt" target="_blank" rel="noopener noreferrer">payroll_faq.txt <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><p>The word “payroll” selects the payroll FAQ.</p></dd>
+          </div>
+          <div>
+            <dt>Where do I request access to a team folder?</dt>
+            <dd><a class="text-link" href="https://github.com/HimanshuSh31/OnBoard_AI/blob/main/data/allatone.txt" target="_blank" rel="noopener noreferrer">allatone.txt <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><p>None of the 16 keywords match. The app sends the general summary, so the assistant may miss the IT setup guide.</p></dd>
+          </div>
+        </dl>
+        <p>I tested the routing function by itself. The app uses the selected file as context for Gemini. You can open either file above to check the source text.</p>
         <figure>
           <a href="../assets/nova-ui.png" target="_blank" rel="noopener">
             <img src="../assets/nova-ui.png" width="1320" height="725" loading="lazy" alt="Four document cards for payroll, IT setup, tools and a first-week checklist.">
@@ -93,6 +102,9 @@
           </a>
           <figcaption>A preview of the document cards using the app’s public styles. New hires can browse guides directly when they know which document they need.</figcaption>
         </figure>
+        <div class="actions sources">
+          <a class="text-link" href="https://github.com/HimanshuSh31/OnBoard_AI/blob/main/streamlit_app.py#L202-L234" target="_blank" rel="noopener noreferrer">Routing code <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
       </section>
       <section class="block flow">
         <h2>How it works</h2>
@@ -127,7 +139,6 @@
           <p>When no keyword matches, the app uses a general summary. That summary can lack details from the original policy. A plausible reply alone is insufficient evidence of an entitlement or approval.</p>
           <p>I would test a known policy, a paraphrase and a question the handbook cannot answer. The last case is where explicit escalation to a human would matter most.</p>
           <div class="actions">
-            <a class="text-link" href="https://github.com/HimanshuSh31/OnBoard_AI/blob/main/streamlit_app.py" target="_blank" rel="noopener noreferrer">Streamlit app code <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
             <a class="text-link" href="https://github.com/HimanshuSh31/OnBoard_AI" target="_blank" rel="noopener noreferrer">Repository <svg class="icon i-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           </div>
         </div>
