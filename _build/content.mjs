@@ -3,7 +3,7 @@ export const profile = {
   email: 'himanshu.sharma3100@gmail.com',
   github: 'https://github.com/HimanshuSh31',
   linkedin: 'https://www.linkedin.com/in/himanshush31/',
-  resume: 'https://drive.google.com/file/d/1Xr_fhy5CY-QzUOT7k8hc5aU-5EvbJKll/view?usp=sharing',
+  resume: 'assets/Himanshu_Sharma_Resume_Dec_2026.pdf',
   form: 'https://formspree.io/f/xjkowqyp',
   base: 'https://himanshush31.github.io/My_Portfolio/',
   role: 'Python Backend Developer',
